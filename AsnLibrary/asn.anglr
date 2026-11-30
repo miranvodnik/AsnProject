@@ -589,6 +589,7 @@
 [ Declarations Id='AsnDeclarations' Hover='true' ]
 [ Lexer Id='asnLexer' Hover='true' ]
 [ CompilationInfo ClassName='AsnParser' NameSpace='Asn.Parser' Access='public' Hover='true' ]
+[ ParserFlags Debug='false' ParseTree='true' Loop='true' Precedence='false' Iterators='true' Hover='true' ]
 %parser AsnParser
 %{
 

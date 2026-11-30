@@ -6179,7 +6179,7 @@ namespace AsnLibrary
             if (actualParameters != null)
                 Console.Error.WriteLine ($"ERROR: NUMBER OF ACTUAL PARAMETERS IS GREATER THAN NUMBER OF DECLARED PARAMETERS");
             uint index = 0;
-            if (AsnCompiler.Debug)
+            if (Debug)
                 foreach (ParameterDescriptor par in parTable)
                 {
                     string governorName = (par.governor != null) ? par.governor.Emit (-1) : "null";

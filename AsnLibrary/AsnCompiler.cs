@@ -133,7 +133,7 @@ namespace AsnLibrary
 					m_macroIndication = -1;
 					break;
 			}
-			if (debug)
+			if (Debug)
 				Console.WriteLine ($"(line: {m_scanner.lineno,5:d}, column: {m_scanner.column,5:d}, scanner: {m_scanner.regexIndex,5:d}, case: {m_scanner.scase,5:d}, token: {token,5:d}): {m_scanner.text}");
 		}
 
@@ -252,7 +252,6 @@ namespace AsnLibrary
             return t;
         }
 
-        public static bool Debug { get; private set; } = false;
 		private int m_macroIndication = -1;
 		private int [] m_startToken = null;
 		private uint m_startTokenIndex = 0;

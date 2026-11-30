@@ -15,6 +15,7 @@ namespace Asn.Compiler
 {
     class Program
     {
+        static bool debug = false;
         static bool g_error = true;
         static int g_errorCount = 0;
         //static SymbolTable symTab = new SymbolTable ();
@@ -24,18 +25,16 @@ namespace Asn.Compiler
             string fname = "";
             int res = -1;
 
-            AsnCompiler.loopDetection = true;
-            AsnCompiler.createParseTree = true;
             foreach (string arg in args)
             {
                 if (arg == "-d")
                 {
-                    AsnCompiler.debug = true;
+                    debug = !debug;
                     continue;
                 }
                 if (arg == "-e")
                 {
-                    g_error = false;
+                    g_error = !g_error;
                     continue;
                 }
                 fname = arg;

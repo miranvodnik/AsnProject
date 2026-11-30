@@ -56,6 +56,18 @@ namespace Asn.Parser
 		public int InitialState { get; set; } = 0;
 		public int LastToken { get; set; } = 0;
 		public string LastTokenName { get; set; } = "";
+
+		// run in debug mode
+		public bool Debug { get; set; } = false;
+		// create parse tree
+		public bool ParseTree { get; set; } = true;
+		// generate loop detection functionality
+		public bool Loop { get; set; } = true;
+		// generate precedence grammar
+		public bool Precedence { get; set; } = false;
+		// generate iterator visitors for recursive syntax rules
+		public bool Iterators { get; set; } = true;
+
 #if ANGLR_DEBUGGER
 		public AnglrDebuggerServerBridge AnglrDebugBridgeObj { get; private set; }
 #endif
@@ -5033,9 +5045,9 @@ namespace Asn.Parser
 				AnglrLogger?.DebugRawLine ("SyntaxTreeToken.g_counter = " + SyntaxTreeToken.g_counter);
 		}
 
-		public bool checkLoopDetection () => loopDetection;
-		public bool checkDebug () => debug;
-		public bool checkCreateParseTree () => createParseTree;
+		public bool checkLoopDetection () => Loop;
+		public bool checkDebug () => Debug;
+		public bool checkCreateParseTree () => ParseTree;
 		public ParserToken getToken () => token;
 		public int magicNumber () => g_magicNumber;
 		public int minTerminalCode () => g_minTerminalCode;
@@ -5058,19 +5070,11 @@ namespace Asn.Parser
 		public int [] rstate () => g_rstate;
 		public int [] reductions () => g_reductions;
 
-		public static bool debug { get; set; } = false;
-		public static bool createParseTree { get; set; } = false;
-		public static bool loopDetection { get; set; } = false;
-
-		private static bool g_debug = false;
-		private static bool g_createParseTree = false;
-		private static bool g_loopDetection = false;
-
 		public ParserToken token { get; private set; }
 		public stackset stackSet { get; private set; }
 		public parselist parseList { get; private set; }
 
-		internal readonly static int g_magicNumber = 4346134;
+		internal readonly static int g_magicNumber = 4355387;
 
 		internal readonly static int g_minTerminalCode = 258;
 		internal readonly static int[] g_terminalCodes = 
@@ -33407,14 +33411,14 @@ namespace Asn.Parser
 	{
 		static void Main (string [] args)
 		{
-			// global flags should be set before AsnParser object creation
-			AsnParser.createParseTree = true;
-			AsnParser.loopDetection = true;
-
 			// parse every source file named in command line
 			foreach (string arg in args)
 			{
-				AsnParser parser = new AsnParser ();
+				AsnParser parser = new AsnParser ()
+				{
+					Loop = true,
+					ParseTree = true
+				};
 				AsnLexer lexer = new AsnLexer (new StreamReader (arg));
 
 				// register method reporting syntax errors

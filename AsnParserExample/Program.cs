@@ -131,10 +131,6 @@ namespace AsnParserExample
 
         internal void MainTask (string [] args)
         {
-            // global flags should be set before AsnParser object creation
-            AsnParser.createParseTree = true;
-            AsnParser.loopDetection = true;
-
             // starting token. Starting syntax rule for ASN.1 is asn-features.
             // This syntax rule is actually a swith statement of syntax rules
             // describing different ASN.1 features. These syntax rules support
@@ -170,6 +166,10 @@ namespace AsnParserExample
                 }
 
                 Parser = new AsnParser ();
+                //{
+                //    ParseTree = true,
+                //    Loop = true
+                //};
                 Lexer = new AsnLexer (new StreamReader (arg));
 
                 // registration of scannerEnterEvent. It should be unregistered if it
@@ -639,12 +639,14 @@ namespace AsnParserExample
         {
             if (GrammarFileName != null)
             {
-                AnglrParser.createParseTree = true;
-                AnglrParser.loopDetection = true;
-                anglrCompiler.createPrecedenceGrammar = false;
-                anglrCompiler.createIterators = true;
-
-                AnglrCompiler = new anglrCompiler (null, Logger);
+                AnglrCompiler = new anglrCompiler (null, Logger)
+                {
+                    Debug = false,
+                    ParseTree = true,
+                    Loop = true,
+                    Precedence = false,
+                    Iterators = true
+                };
                 AnglrCompiler.Error_Event += (int lineno, int column, int token, string tokenString) =>
                 {
                     return true;
