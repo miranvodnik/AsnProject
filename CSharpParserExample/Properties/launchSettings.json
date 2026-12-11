@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "CSharpParserExample": {
+      "commandName": "Project",
+      "commandLineArgs": "-grammar ..\\cs-official.anglr CsharpParser.cs",
+      "workingDirectory": "D:\\Users\\Miran\\source\\repos\\AsnProject\\CSharpLibrary\\Syntax"
+    }
+  }
+}

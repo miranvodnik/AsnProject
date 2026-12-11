@@ -1,0 +1,188 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Csharp.Declarations;
+
+namespace Csharp.Scanner
+{
+    public static class CsharpScannerInternals
+    {
+        public static (int, bool) findReservedWord (string text)
+        {
+            (int, bool) index = (-1, false);
+            return m_resWordDict.TryGetValue (text, out index) ? index : (-1, false);
+        }
+
+        public static int findOperator (string text)
+        {
+            int index = -1;
+            return m_opDict.TryGetValue (text, out index) ? index : -1;
+        }
+
+        static readonly (string, int, bool) [] m_reservedWords =
+        {
+            ("abstract", CsharpDeclarations.tokens.token_abstract, false),
+            ("add", CsharpDeclarations.tokens.token_add, true),
+            ("alias", CsharpDeclarations.tokens.token_alias, true),
+            ("as", CsharpDeclarations.tokens.token_as, false),
+            ("ascending", CsharpDeclarations.tokens.token_ascending, true),
+            ("async", CsharpDeclarations.tokens.token_async, true),
+            ("await", CsharpDeclarations.tokens.token_await, true),
+            ("base", CsharpDeclarations.tokens.token_base, false),
+            ("bool", CsharpDeclarations.tokens.token_bool, false),
+            ("break", CsharpDeclarations.tokens.token_break, false),
+            ("by", CsharpDeclarations.tokens.token_by, true),
+            ("byte", CsharpDeclarations.tokens.token_byte, false),
+            ("case", CsharpDeclarations.tokens.token_case, false),
+            ("catch", CsharpDeclarations.tokens.token_catch, false),
+            ("char", CsharpDeclarations.tokens.token_char, false),
+            ("checked", CsharpDeclarations.tokens.token_checked, false),
+            ("class", CsharpDeclarations.tokens.token_class, false),
+            ("const", CsharpDeclarations.tokens.token_const, false),
+            ("continue", CsharpDeclarations.tokens.token_continue, false),
+            ("decimal", CsharpDeclarations.tokens.token_decimal, false),
+            ("default", CsharpDeclarations.tokens.token_default, false),
+            ("delegate", CsharpDeclarations.tokens.token_delegate, false),
+            ("descending", CsharpDeclarations.tokens.token_descending, true),
+            ("do", CsharpDeclarations.tokens.token_do, false),
+            ("double", CsharpDeclarations.tokens.token_double, false),
+            ("dynamic", CsharpDeclarations.tokens.token_dynamic, true),
+            ("else", CsharpDeclarations.tokens.token_else, false),
+            ("enum", CsharpDeclarations.tokens.token_enum, false),
+            ("equals", CsharpDeclarations.tokens.token_equals, true),
+            ("event", CsharpDeclarations.tokens.token_event, false),
+            ("explicit", CsharpDeclarations.tokens.token_explicit, false),
+            ("extern", CsharpDeclarations.tokens.token_extern, false),
+            ("false", CsharpDeclarations.tokens.token_boolean_literal, false),
+            ("finally", CsharpDeclarations.tokens.token_finally, false),
+            ("fixed", CsharpDeclarations.tokens.token_fixed, false),
+            ("float", CsharpDeclarations.tokens.token_float, false),
+            ("for", CsharpDeclarations.tokens.token_for, false),
+            ("foreach", CsharpDeclarations.tokens.token_foreach, false),
+            ("from", CsharpDeclarations.tokens.token_from, true),
+            ("get", CsharpDeclarations.tokens.token_get, true),
+            ("global", CsharpDeclarations.tokens.token_global, true),
+            ("goto", CsharpDeclarations.tokens.token_goto, false),
+            ("group", CsharpDeclarations.tokens.token_group, true),
+            ("if", CsharpDeclarations.tokens.token_if, false),
+            ("implicit", CsharpDeclarations.tokens.token_implicit, false),
+            ("in", CsharpDeclarations.tokens.token_in, false),
+            ("int", CsharpDeclarations.tokens.token_int, false),
+            ("interface", CsharpDeclarations.tokens.token_interface, false),
+            ("internal", CsharpDeclarations.tokens.token_internal, false),
+            ("into", CsharpDeclarations.tokens.token_into, true),
+            ("is", CsharpDeclarations.tokens.token_is, false),
+            ("join", CsharpDeclarations.tokens.token_join, true),
+            ("let", CsharpDeclarations.tokens.token_let, true),
+            ("lock", CsharpDeclarations.tokens.token_lock, false),
+            ("long", CsharpDeclarations.tokens.token_long, false),
+            ("nameof", CsharpDeclarations.tokens.token_nameof, true),
+            ("namespace", CsharpDeclarations.tokens.token_namespace, false),
+            ("new", CsharpDeclarations.tokens.token_new, false),
+            ("null", CsharpDeclarations.tokens.token_null_literal, false),
+            ("object", CsharpDeclarations.tokens.token_object, false),
+            ("on", CsharpDeclarations.tokens.token_on, true),
+            ("operator", CsharpDeclarations.tokens.token_operator, false),
+            ("orderby", CsharpDeclarations.tokens.token_orderby, true),
+            ("out", CsharpDeclarations.tokens.token_out, false),
+            ("override", CsharpDeclarations.tokens.token_override, false),
+            ("params", CsharpDeclarations.tokens.token_params, false),
+            ("partial", CsharpDeclarations.tokens.token_partial, true),
+            ("private", CsharpDeclarations.tokens.token_private, false),
+            ("protected", CsharpDeclarations.tokens.token_protected, false),
+            ("public", CsharpDeclarations.tokens.token_public, false),
+            ("readonly", CsharpDeclarations.tokens.token_readonly, false),
+            ("ref", CsharpDeclarations.tokens.token_ref, false),
+            ("remove", CsharpDeclarations.tokens.token_remove, true),
+            ("return", CsharpDeclarations.tokens.token_return, false),
+            ("sbyte", CsharpDeclarations.tokens.token_sbyte, false),
+            ("sealed", CsharpDeclarations.tokens.token_sealed, false),
+            ("select", CsharpDeclarations.tokens.token_select, true),
+            ("set", CsharpDeclarations.tokens.token_set, true),
+            ("short", CsharpDeclarations.tokens.token_short, false),
+            ("sizeof", CsharpDeclarations.tokens.token_sizeof, false),
+            ("stackalloc", CsharpDeclarations.tokens.token_stackalloc, false),
+            ("static", CsharpDeclarations.tokens.token_static, false),
+            ("string", CsharpDeclarations.tokens.token_string, false),
+            ("struct", CsharpDeclarations.tokens.token_struct, false),
+            ("switch", CsharpDeclarations.tokens.token_switch, false),
+            ("this", CsharpDeclarations.tokens.token_this, false),
+            ("throw", CsharpDeclarations.tokens.token_throw, false),
+            ("true", CsharpDeclarations.tokens.token_boolean_literal, false),
+            ("try", CsharpDeclarations.tokens.token_try, false),
+            ("typeof", CsharpDeclarations.tokens.token_typeof, false),
+            ("uint", CsharpDeclarations.tokens.token_uint, false),
+            ("ulong", CsharpDeclarations.tokens.token_ulong, false),
+            ("unchecked", CsharpDeclarations.tokens.token_unchecked, false),
+            ("unmanaged", CsharpDeclarations.tokens.token_unmanaged, true),
+            ("unsafe", CsharpDeclarations.tokens.token_unsafe, false),
+            ("ushort", CsharpDeclarations.tokens.token_ushort, false),
+            ("using", CsharpDeclarations.tokens.token_using, false),
+            ("value", CsharpDeclarations.tokens.token_value, true),
+            ("var", CsharpDeclarations.tokens.token_var, true),
+            ("virtual", CsharpDeclarations.tokens.token_virtual, false),
+            ("void", CsharpDeclarations.tokens.token_void, false),
+            ("volatile", CsharpDeclarations.tokens.token_volatile, false),
+            ("when", CsharpDeclarations.tokens.token_when, true),
+            ("where", CsharpDeclarations.tokens.token_where, true),
+            ("while", CsharpDeclarations.tokens.token_while, false),
+            ("yield", CsharpDeclarations.tokens.token_yield, true),
+        };
+
+        static Dictionary<string, (int, bool)> m_resWordDict = m_reservedWords.ToDictionary (x => x.Item1, x => (x.Item2, x.Item3));
+
+        static readonly (string, int) [] m_operators =
+        {
+            (CsharpDeclarations.regex.lshequ_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_lshequ_op),
+            (CsharpDeclarations.regex.nullc_op.Replace(@"\", ""), CsharpDeclarations.tokens.token_nullc_op),
+            (CsharpDeclarations.regex.member_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_member_op),
+            (CsharpDeclarations.regex.uinc_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_uinc_op),
+            (CsharpDeclarations.regex.udec_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_udec_op),
+            (CsharpDeclarations.regex.land_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_land_op),
+            (CsharpDeclarations.regex.lor_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_lor_op),
+            (CsharpDeclarations.regex.ptr_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_ptr_op),
+            (CsharpDeclarations.regex.eq_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_eq_op),
+            (CsharpDeclarations.regex.neq_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_neq_op),
+            (CsharpDeclarations.regex.lteq_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_lteq_op),
+            (CsharpDeclarations.regex.gteq_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_gteq_op),
+            (CsharpDeclarations.regex.adde_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_adde_op),
+            (CsharpDeclarations.regex.sube_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_sube_op),
+            (CsharpDeclarations.regex.mule_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_mule_op),
+            (CsharpDeclarations.regex.dive_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_dive_op),
+            (CsharpDeclarations.regex.mode_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_mode_op),
+            (CsharpDeclarations.regex.ande_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_ande_op),
+            (CsharpDeclarations.regex.ore_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_ore_op),
+            (CsharpDeclarations.regex.xore_op.Replace(@"\", ""),  CsharpDeclarations.tokens.token_xore_op),
+            (CsharpDeclarations.regex.lsh_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_lsh_op),
+            (CsharpDeclarations.regex.lambda_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_lambda_op),
+            (CsharpDeclarations.regex.lcb.Replace(@"\", ""),  CsharpDeclarations.tokens.token_lcb),
+            (CsharpDeclarations.regex.rcb.Replace(@"\", ""),  CsharpDeclarations.tokens.token_rcb),
+            (CsharpDeclarations.regex.lab.Replace(@"\", ""),  CsharpDeclarations.tokens.token_lab),
+            (CsharpDeclarations.regex.rab.Replace(@"\", ""),  CsharpDeclarations.tokens.token_rab),
+            (CsharpDeclarations.regex.lrb.Replace(@"\", ""),  CsharpDeclarations.tokens.token_lrb),
+            (CsharpDeclarations.regex.rrb.Replace(@"\", ""),  CsharpDeclarations.tokens.token_rrb),
+            (CsharpDeclarations.regex.dot.Replace(@"\", ""),  CsharpDeclarations.tokens.token_dot),
+            (CsharpDeclarations.regex.comma.Replace(@"\", ""),    CsharpDeclarations.tokens.token_comma),
+            (CsharpDeclarations.regex.colon.Replace(@"\", ""),    CsharpDeclarations.tokens.token_colon),
+            (CsharpDeclarations.regex.semicolon.Replace(@"\", ""),    CsharpDeclarations.tokens.token_semicolon),
+            (CsharpDeclarations.regex.add_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_add_op),
+            (CsharpDeclarations.regex.sub_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_sub_op),
+            (CsharpDeclarations.regex.mul_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_mul_op),
+            (CsharpDeclarations.regex.div_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_div_op),
+            (CsharpDeclarations.regex.mod_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_mod_op),
+            (CsharpDeclarations.regex.and_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_and_op),
+            (CsharpDeclarations.regex.or_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_or_op),
+            (CsharpDeclarations.regex.xor_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_xor_op),
+            (CsharpDeclarations.regex.not_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_not_op),
+            (CsharpDeclarations.regex.inv_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_inv_op),
+            (CsharpDeclarations.regex.equ_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_equ_op),
+            (CsharpDeclarations.regex.lt_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_lt_op),
+            (CsharpDeclarations.regex.gt_op.Replace(@"\", ""),    CsharpDeclarations.tokens.token_gt_op),
+            (CsharpDeclarations.regex.aif_op.Replace(@"\", ""),   CsharpDeclarations.tokens.token_aif_op),
+        };
+
+        static Dictionary<string, int> m_opDict = m_operators.ToDictionary (x => x.Item1, x => x.Item2);
+    }
+}

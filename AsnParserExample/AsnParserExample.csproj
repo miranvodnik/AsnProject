@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AsnLibrary\AsnLibrary.csproj" />
+    <ProjectReference Include="..\PdaLibrary\PdaLibrary.csproj" />
   </ItemGroup>
 
 </Project>

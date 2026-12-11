@@ -27,7 +27,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-    <PackageReference Include="AnglrMSBuildTasks" Version="1.0.84" />
+    <PackageReference Include="AnglrMSBuildTasks" Version="1.0.91" />
   </ItemGroup>
 
 </Project>
