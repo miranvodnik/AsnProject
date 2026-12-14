@@ -135,7 +135,7 @@ namespace CSharpParserExample
                     Parser.StopParserEvent += Parser_StopParserEvent;
                 }
 
-                if (false)
+                if (true)
                     Parser.if_statement_Event += (SyntaxTreeCallbackReason reason, if_statement.production_kind kind, if_statement p_if_statement) =>
                     {
                         if (reason == SyntaxTreeCallbackReason.BuilderCallbackReason)
@@ -184,7 +184,7 @@ namespace CSharpParserExample
             if (reduceBP)
             {
                 foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
-                    PdaWorker.DisplayPdaProduction (production, 0);
+                    production.Display (Logger, 0);
                 reduceBP = false;
             }
         }
@@ -199,8 +199,8 @@ namespace CSharpParserExample
 
         private void Parser_JoinEvent (int stackNr, int joinNr)
         {
-            foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
-                PdaWorker.DisplayPdaProduction (production, 0);
+            //foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
+            //    production.Display (Logger, 0);
         }
 
         private void Parser_FinalStepEvent (int stackNr)

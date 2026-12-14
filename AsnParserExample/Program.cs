@@ -248,7 +248,7 @@ namespace AsnParserExample
             if (reduceBP)
             {
                 foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
-                    PdaWorker.DisplayPdaProduction (production, 0);
+                    production.Display (Logger, 0);
                 reduceBP = false;
             }
         }
@@ -260,7 +260,7 @@ namespace AsnParserExample
                 if (splitBP)
                 {
                     foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
-                        PdaWorker.DisplayPdaProduction (production, 0);
+                        production.Display (Logger, 0);
                 }
             }
         }
@@ -274,7 +274,7 @@ namespace AsnParserExample
             if(joinBP)
             {
                 foreach (var production in PdaWorker.AnalyzeParserPDAStacks (Parser.stackSet))
-                    PdaWorker.DisplayPdaProduction (production, 0);
+                    production.Display (Logger, 0);
             }
         }
 

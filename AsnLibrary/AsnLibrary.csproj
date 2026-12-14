@@ -15,6 +15,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Syntax\asn-anglr.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<AnglrFile Include="asn.anglr">
 			<Debug>false</Debug>
 			<Tree>true</Tree>
